@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Obuw7.Modeli
 {
-    [Table("Polzovateli")]
+    [Table("Roli")]
     public class Rol
     {
         [Key]

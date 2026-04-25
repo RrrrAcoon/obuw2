@@ -36,9 +36,9 @@ namespace Obuw7.Modeli
         public virtual ICollection<ZakazTovar> ZakaziTovarov { get; set; }
 
         [NotMapped]
-        public decimal TecuchayaCena => Skidka >0 ? Cena -(Cena *(decimal)Skidka) : Cena;
+        public decimal TecuchayaCena => Skidka >0 ? Cena -(Cena *(decimal)Skidka/100m) : Cena;
         [NotMapped]
-        public string CvetFona => Kolichestvo <= 0 ? "" : (Skidka > 15 ? "" : "Transparent");
+        public string CvetFona => Kolichestvo <= 0 ? "#87CEFA" : (Skidka > 15 ? "#2E8B57" : "Transparent");
         [NotMapped]
         public string Ostatok => $"{Kolichestvo} {EdinicaIzmereniya.Nazvanie}";
         [NotMapped]
@@ -49,7 +49,7 @@ namespace Obuw7.Modeli
             get
             {
                 string put = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", Foto ?? "picture.png");
-                return File.Exists(put)? put: Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", Foto ?? "picture.png");
+                return File.Exists(put)? put: Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", "picture.png");
             }
         }
     }

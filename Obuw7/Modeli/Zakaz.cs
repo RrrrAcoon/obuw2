@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 
 namespace Obuw7.Modeli
 {
+    [Table("Zakazi")]
     public class Zakaz
     {
         [Key]
